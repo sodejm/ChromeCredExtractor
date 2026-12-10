@@ -1,0 +1,69 @@
+{
+  "$schema": "https://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "application",
+      "bom-ref": "repository:sodejm/ChromeCredExtractor",
+      "name": "ChromeCredExtractor",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/sodejm/ChromeCredExtractor"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "type": "file",
+      "bom-ref": "file:CredExtractor.py",
+      "name": "CredExtractor.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6234ab5bd865a43395342ac106e5189a1a141a767677063465c872c853a28c78"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pywin32",
+      "name": "pywin32",
+      "purl": "pkg:pypi/pywin32",
+      "description": "Direct dependency declared in README; version and transitive dependencies are not pinned."
+    },
+    {
+      "type": "framework",
+      "bom-ref": "runtime:python-2.7",
+      "name": "Python",
+      "version": "2.7",
+      "description": "External runtime required by README; patch version and distribution are not pinned."
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "repository:sodejm/ChromeCredExtractor",
+      "dependsOn": [
+        "file:CredExtractor.py",
+        "pkg:pypi/pywin32",
+        "runtime:python-2.7"
+      ]
+    },
+    {
+      "ref": "file:CredExtractor.py",
+      "dependsOn": [
+        "pkg:pypi/pywin32",
+        "runtime:python-2.7"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/pywin32"
+    },
+    {
+      "ref": "runtime:python-2.7"
+    }
+  ]
+}
